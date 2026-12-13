@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fj_raspisanie — темы оформления v1</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#0F1115; color:#fff; font-family:'Space Grotesk','Inter',system-ui,sans-serif;
+         display:flex; justify-content:center; padding:16px 10px 44px; }
+  .page { width:100%; max-width:430px; }
+  h1 { font-size:17px; margin:6px 0 4px; }
+  h2 { font-size:13px; letter-spacing:.14em; color:#C084FC; margin:26px 0 4px; text-transform:uppercase; }
+  .sub { color:#9CA3AF; font-size:12.5px; font-family:'Inter',system-ui; margin-bottom:10px; line-height:1.5; }
+  .legend { background:#181B22; border:1px solid #2D323E; border-radius:14px; padding:12px 14px; margin-bottom:8px; }
+  .legend div { font-family:'Inter'; font-size:12.5px; color:#D6DBE4; padding:5px 0 5px 27px; position:relative; line-height:1.45; }
+  .legend b { color:#fff; }
+  .ln { position:absolute; left:0; top:7px; width:19px; height:19px; border-radius:50%;
+        border:1.5px solid #8B5CF6; color:#C084FC; font-size:11px; font-weight:700;
+        display:flex; align-items:center; justify-content:center; }
+
+  .bezel { border:10px solid #23262e; border-radius:42px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.55); margin-bottom:10px; }
+  .cap { text-align:center; font-size:11px; letter-spacing:.14em; color:#9CA3AF; margin:10px 0 24px; }
+  .cap b { color:#fff; }
+
+  /* ── нижний бар ПОСЛЕ ── */
+  .scr { background:#0F1115; padding:10px 12px 8px; }
+  .content-ph { height:170px; border:1px dashed #2D323E; border-radius:14px; display:flex; align-items:center; justify-content:center;
+                 color:#9CA3AF; font-size:11.5px; font-family:'Inter'; margin-bottom:8px; }
+  .ftr2 { display:flex; align-items:center; border-top:1px solid #2D323E; padding-top:10px; position:relative; }
+  .bells { color:#B5BCC8; font-size:10.5px; letter-spacing:.08em; font-weight:600; }
+  .setbtn { position:absolute; left:50%; transform:translateX(-50%);
+            display:flex; align-items:center; gap:7px; height:44px; padding:0 16px;
+            border-radius:14px; background:#212530; border:1px solid #3A4150; overflow:hidden; }
+  .setbtn::after { content:''; position:absolute; left:14%; right:14%; bottom:0; height:2px;
+                   background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F472B6); opacity:.9; }
+  .setbtn .ic { font-size:16px; color:#fff; line-height:1; }
+  .setbtn .lb { font-size:11px; font-weight:700; letter-spacing:.08em; color:#fff; }
+  .fjam { margin-left:auto; color:rgba(156,163,175,.7); font-size:9.5px; letter-spacing:.08em; font-weight:500; }
+  .del { position:absolute; right:6px; top:-9px; width:20px; height:20px; border-radius:50%;
+         background:#0F1115; border:1.5px solid #8B5CF6; color:#C084FC; font-size:11px; font-weight:700;
+         display:flex; align-items:center; justify-content:center; z-index:6; }
+  .del.red { border-color:#FF6B6B; color:#FF6B6B; }
+
+  /* ── шторка настроек ── */
+  .sheetwrap { padding:26px 0 0; background:rgba(15,17,21,.35); }
+  .sheet { background:#181B22; border-radius:20px 20px 0 0; position:relative; }
+  .sheet .grad { height:2px; background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F472B6); }
+  .sheet .ttl { display:flex; align-items:center; padding:14px 18px 10px 18px; border-bottom:1px solid #2D323E; position:relative; }
+  .sheet .ttl b { flex:1; font-size:16px; }
+  .sheet .ttl .x { color:#D6DBE4; font-size:15px; }
+  .sect { font-size:10px; letter-spacing:.14em; color:#9CA3AF; font-weight:600; margin:14px 16px 8px; }
+  .selrow { display:flex; align-items:center; margin:0 16px; height:46px; border:1px solid #3A4150; border-radius:12px;
+            background:#212530; padding:0 12px; gap:10px; }
+  .selrow .dots { display:flex; gap:3px; }
+  .selrow .dots i { width:12px; height:12px; border-radius:4px; display:block; }
+  .selrow .nm { flex:1; font-family:'Inter'; font-size:14px; color:#fff; }
+  .selrow .chv { color:#9CA3AF; }
+  .theme-row { display:flex; align-items:center; padding:9px 16px; border-bottom:1px solid #2D323E; }
+  .theme-row.sel { background:#212530; position:relative; }
+  .theme-row.sel::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,#3B82F6,#8B5CF6,#F472B6); }
+  .theme-row .dots { display:flex; gap:3px; }
+  .theme-row .dots i { width:14px; height:14px; border-radius:4px; display:block; }
+  .theme-row .nm { flex:1; font-family:'Inter'; font-size:13.5px; color:#D6DBE4; margin-left:10px; }
+  .theme-row .nm span { display:block; font-size:10px; color:#9CA3AF; margin-top:1px; }
+  .theme-row .ck { color:#8B5CF6; font-weight:700; margin-left:8px; }
+  .switch { margin:0 16px 12px; display:flex; align-items:center; }
+  .switch .t { flex:1; font-family:'Inter'; font-size:13.5px; color:#fff; }
+  .switch .tk { width:40px; height:22px; border-radius:11px; background:#8B5CF6; position:relative; }
+  .switch .tk::after { content:''; position:absolute; right:2px; top:2px; width:18px; height:18px; border-radius:50%; background:#fff; }
+  .updbtn { margin:4px 16px 16px; height:44px; border-radius:12px; background:#212530; border:1px solid rgba(139,92,246,.55);
+            display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:#fff; }
+
+  /* ── галерея тем ── */
+  .themes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tcard { border-radius:16px; overflow:hidden; border:1px solid #2D323E; background:#0F1115; }
+  .tcard .m { padding:10px; }
+  .tcard .meta { padding:8px 10px 10px; border-top:1px solid #2D323E; }
+  .tcard .meta b { display:block; font-size:12px; color:#fff; letter-spacing:.02em; }
+  .tcard .meta span { display:block; font-family:'Inter'; font-size:10px; color:#9CA3AF; margin-top:3px; line-height:1.45; }
+
+  /* мини-экран внутри карточки — красится переменными */
+  .m { --bg:#0F1115; --sf:#181B22; --sf2:#212530; --ln:#2D323E; --ink:#fff; --mut:#9CA3AF; --a1:#3B82F6; --a2:#8B5CF6; --a3:#F472B6;
+       background:var(--bg); }
+  .m .mhdr { display:flex; gap:4px; margin-bottom:6px; }
+  .m .mseg { flex:1; height:14px; border-radius:5px; background:var(--sf); border:1px solid var(--ln); position:relative; }
+  .m .mseg.on { background:var(--sf2); }
+  .m .mseg.on::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+                       background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)); }
+  .m .mseg.s { flex:.6; }
+  .m .mduo { display:flex; gap:5px; margin-bottom:6px; }
+  .m .mpick, .m .mban { flex:1; height:22px; border-radius:7px; background:var(--sf); border:1px solid var(--ln);
+                        display:flex; align-items:center; padding:0 5px; gap:4px; }
+  .m .mpick i { width:4px; height:4px; border-radius:50%; background:var(--mut); }
+  .m .mday { display:flex; gap:4px; margin-bottom:6px; }
+  .m .md { flex:1; height:13px; border-radius:5px; background:var(--sf); border:1px solid var(--ln); }
+  .m .md.on { background:var(--sf2); box-shadow:inset 0 0 0 1px var(--a2); }
+  .m .mcard { border-radius:8px; background:var(--sf); border:1px solid var(--ln); padding:6px 6px 6px 8px; position:relative; overflow:hidden; margin-bottom:6px; }
+  .m .mcard::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+                      background:linear-gradient(180deg,var(--a1),var(--a3)); }
+  .m .mcard .t1 { font-size:8.5px; font-weight:700; color:var(--ink); }
+  .m .mcard .t2 { font-size:7px; color:var(--mut); margin-top:2px; }
+  .m .mfoot { display:flex; align-items:center; border-top:1px solid var(--ln); padding-top:5px; position:relative; height:24px; }
+  .m .mfoot .bl { font-size:7px; letter-spacing:.1em; color:var(--mut); font-weight:600; }
+  .m .mfoot .cbtn { position:absolute; left:50%; transform:translateX(-50%); font-size:7px; font-weight:700; letter-spacing:.08em;
+                    color:var(--ink); background:var(--sf2); border:1px solid var(--ln); border-radius:6px; padding:3px 8px; position:absolute; }
+  .m .mfoot .cbtn::after { content:''; position:absolute; left:20%; right:20%; bottom:-1px; height:2px;
+                           background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)); }
+  .m .mfoot .fj { margin-left:auto; font-size:6.5px; letter-spacing:.08em; color:var(--mut); opacity:.7; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Расписание — темы и нижний бар</h1>
+  <div class="sub">Три изменения: нижний бар, настройки с выбором темы, +10 новых тем оформления. Каждая — со своей изюминкой.</div>
+
+  <div class="legend">
+    <div><span class="ln">1</span><b>Нижний бар:</b> «ЗВОНКИ» — слева, прежнего размера; «ТЕМА» — убрана; «НАСТРОЙКИ» — по центру, крупная кнопка с новым дизайном (плашка + шестерёнка + неоновая нить).</div>
+    <div><span class="ln">2</span><b>Настройки:</b> выпадающее меню тем (13 штук: 3 системные + 10 новых), «не гасить экран», обновление расписания.</div>
+    <div><span class="ln">3</span><b>10 новых тем</b> — ниже галереей: у каждой своя палитра и изюминка (акценты, фон, характер).</div>
+  </div>
+
+  <h2>Нижний бар — после</h2>
+  <div class="bezel"><div class="scr">
+    <div class="content-ph">…расписание (день / сетка)…</div>
+    <div class="ftr2"><span class="del">1</span>
+      <span class="bells">ЗВОНКИ</span>
+      <div class="setbtn"><span class="ic">⚙</span><span class="lb">НАСТРОЙКИ</span></div>
+      <span class="fjam">FREEJAM</span>
+    </div>
+  </div></div>
+
+  <h2>Настройки — с выбором темы</h2>
+  <div class="bezel"><div class="scr sheetwrap">
+    <div class="sheet">
+      <div class="grad"></div>
+      <div class="ttl"><b>НАСТРОЙКИ</b><span class="x">✕</span></div>
+      <div class="sect">ТЕМА ОФОРМЛЕНИЯ · ВЫПАДАЮЩЕЕ МЕНЮ</div>
+      <div class="selrow"><span class="del" style="right:auto; left:calc(100% - 26px); top:-10px;">2</span>
+        <span class="dots"><i style="background:#3B82F6"></i><i style="background:#8B5CF6"></i><i style="background:#F472B6"></i></span>
+        <span class="nm">Тёмная (FreeJam)</span><span class="chv">▾</span>
+      </div>
+      <div class="theme-row sel">
+        <span class="dots"><i style="background:#3B82F6"></i><i style="background:#8B5CF6"></i><i style="background:#F472B6"></i></span>
+        <span class="nm">Тёмная (FreeJam)<span>фирменная, по умолчанию</span></span><span class="ck">✓</span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#F7F8FA"></i><i style="background:#2563EB"></i><i style="background:#7C3AED"></i></span>
+        <span class="nm">Светлая</span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#FF4D94"></i><i style="background:#C77DFF"></i><i style="background:#FF80AB"></i></span>
+        <span class="nm">Карамелька<span>девочкам — конфетный градиент</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#F06292"></i><i style="background:#B56CFF"></i><i style="background:#FF9ECD"></i></span>
+        <span class="nm">Розовый кварц<span>девушкам — перламутровый перелив</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#D4A853"></i><i style="background:#A3415F"></i><i style="background:#E8B4A0"></i></span>
+        <span class="nm">Бордо и золото<span>женщинам — золотая нить</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#F7F1E5"></i><i style="background:#E08A3C"></i><i style="background:#C25B3A"></i></span>
+        <span class="nm">Тёплый свет<span>бабушкам — ламповое тепло и контраст</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#00FF41"></i><i style="background:#00AC4F"></i><i style="background:#007300"></i></span>
+        <span class="nm">Терминал<span>хакерам — фосфор и матричный фон</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#B6FF3C"></i><i style="background:#38BDF8"></i><i style="background:#FF3CA6"></i></span>
+        <span class="nm">Неон-поп<span>молодёжи — кислотный строб</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#FF6B1A"></i><i style="background:#F5C518"></i><i style="background:#7FA6B8"></i></span>
+        <span class="nm">Асфальт<span>урбан — сигнальная разметка на бетоне</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#2F4A6E"></i><i style="background:#8E3B2F"></i><i style="background:#A67C3D"></i></span>
+        <span class="nm">Чернила и бумага<span>литературная — сургуч вместо неона</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#C9A24B"></i><i style="background:#2E8B6A"></i><i style="background:#7E2D3E"></i></span>
+        <span class="nm">Изумруд и бронза<span>пушкинская — позолота на изумруде</span></span>
+      </div>
+      <div class="theme-row">
+        <span class="dots"><i style="background:#2DE0A8"></i><i style="background:#7C6CFF"></i><i style="background:#6FD3FF"></i></span>
+        <span class="nm">Северное сияние<span>живой перелив на полярной ночи</span></span>
+      </div>
+      <div class="sect">ЭКРАН</div>
+      <div class="switch"><span class="t">Не гасить экран</span><span class="tk"></span></div>
+      <div class="updbtn">ОБНОВИТЬ РАСПИСАНИЕ СЕЙЧАС</div>
+    </div>
+  </div></div>
+
+  <h2>10 новых тем — мини-превью</h2>
+  <div class="sub">Каждая перекрашивает весь интерфейс: фон, карточки, текст, градиент акцента и фоновое свечение.</div>
+
+  <div class="themes">
+
+    <div class="tcard"><div class="m" style="--bg:#FFF6FA;--sf:#FFFFFF;--sf2:#FFE9F3;--ln:#F5CFE0;--ink:#4A2340;--mut:#A56B8F;--a1:#FF4D94;--a2:#C77DFF;--a3:#FF80AB;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Карамелька</b><span>Девочкам. Изюминка — конфетный градиент «клубника-жвачка» и мягкое карамельное свечение фона, светлая и очень «добрая».</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#1D1226;--sf:#2A1B36;--sf2:#382547;--ln:#4A3358;--ink:#FFF0F8;--mut:#B79CC9;--a1:#F06292;--a2:#B56CFF;--a3:#FF9ECD;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Розовый кварц</b><span>Девушкам. Изюминка — перламутровый перелив роза→орхидея→персик, вечерняя слива вместо чёрного.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#221016;--sf:#2E171D;--sf2:#3D2029;--ln:#4E2C36;--ink:#F9EDE7;--mut:#C4A199;--a1:#D4A853;--a2:#A3415F;--a3:#E8B4A0;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Бордо и золото</b><span>Женщинам. Изюминка — золотая нить вместо неона, глубокое бордо, благородно и спокойно.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#F7F1E5;--sf:#FFFFFF;--sf2:#EFE6D4;--ln:#D8C9AC;--ink:#2E2A22;--mut:#6E6353;--a1:#E08A3C;--a2:#C25B3A;--a3:#8A7A3C;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Тёплый свет</b><span>Бабушкам. Изюминка — максимальный контраст текста и ламповое тёплое свечение: читать легко и приятно.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#000000;--sf:#0A0F0A;--sf2:#0F1A0F;--ln:#1B301B;--ink:#C9FFD9;--mut:#4E9E58;--a1:#00FF41;--a2:#00AC4F;--a3:#007300;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Терминал</b><span>Хакерам. Изюминка — фосфорная зелень на чистом чёрном и «матричный» зелёный дождь в фоне.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#0E0E12;--sf:#16161D;--sf2:#1F1F29;--ln:#2A2A38;--ink:#FFFFFF;--mut:#9C9CB0;--a1:#B6FF3C;--a2:#38BDF8;--a3:#FF3CA6;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Неон-поп</b><span>Молодёжи. Изюминка — кислотный лайм + электрик-синий, акцент бьёт как строб на концерте.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#17181A;--sf:#202225;--sf2:#2A2C2F;--ln:#383B40;--ink:#F2F3F5;--mut:#9AA0A6;--a1:#FF6B1A;--a2:#F5C518;--a3:#7FA6B8;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Асфальт</b><span>Урбан. Изюминка — сигнальный оранжевый как дорожная разметка на мокром бетоне, фонарный янтарный отсвет.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#F4EEDF;--sf:#FBF7EC;--sf2:#EFE7D2;--ln:#D9CFB4;--ink:#23282E;--mut:#7A7466;--a1:#2F4A6E;--a2:#8E3B2F;--a3:#A67C3D;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Чернила и бумага</b><span>Литературная. Изюминка — чернильно-синий акцент и сургучно-красная печать вместо неона, бумажный фон.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#14211B;--sf:#1C2B24;--sf2:#26382F;--ln:#34493D;--ink:#F1EDE2;--mut:#A8B8AC;--a1:#C9A24B;--a2:#2E8B6A;--a3:#7E2D3E;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Изумруд и бронза</b><span>Пушкинская. Изюминка — позолота на тёмном изумруде, как агатовые комнаты: яшма и золочёная бронза.</span></div></div>
+
+    <div class="tcard"><div class="m" style="--bg:#0B1220;--sf:#121B2C;--sf2:#1A2740;--ln:#263A55;--ink:#EAF6FF;--mut:#8FA8C2;--a1:#2DE0A8;--a2:#7C6CFF;--a3:#6FD3FF;">
+      <div class="mhdr"><div class="mseg on"></div><div class="mseg"></div><div class="mseg s on"></div></div>
+      <div class="mduo"><div class="mpick"><i></i><i></i></div><div class="mban"></div></div>
+      <div class="mday"><div class="md on"></div><div class="md"></div><div class="md"></div><div class="md"></div><div class="md"></div></div>
+      <div class="mcard"><div class="t1">Информатика</div><div class="t2">10 т2 · каб. 203</div></div>
+      <div class="mfoot"><span class="bl">ЗВОНКИ</span><span class="cbtn">НАСТРОЙКИ</span><span class="fj">FREEJAM</span></div>
+    </div><div class="meta"><b>Северное сияние</b><span>«И так далее». Изюминка — живой перелив сияния (бирюза→фиолет→лёд) на полярно-ночном фоне.</span></div></div>
+
+  </div>
+
+  <div class="sub" style="margin-top:16px;">Референсы палитр: matrix — zaps.design (#000/#00FF41/#003B00); девчачьи — «Bubblegum Pop» (#FF4D94/#C77DFF/#7B2CBF); пушкинская — агатовые комнаты Царского Села (яшма + золочёная бронза). Скилл theme-factory (skills.sh, Anthropic) найден — установка по вашей команде.</div>
+</div>
+</body>
+</html>

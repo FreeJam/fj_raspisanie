@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fj_raspisanie — макет правок</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#0F1115; color:#fff; font-family:'Space Grotesk','Inter',system-ui,sans-serif;
+         display:flex; justify-content:center; padding:16px 10px 44px; }
+  .page { width:100%; max-width:430px; }
+  h1 { font-size:17px; margin:6px 0 4px; }
+  .sub { color:#9CA3AF; font-size:12.5px; font-family:'Inter',system-ui; margin-bottom:14px; }
+  .legend { background:#181B22; border:1px solid #2D323E; border-radius:14px; padding:12px 14px; margin-bottom:20px; }
+  .legend div { font-family:'Inter'; font-size:12.5px; color:#D6DBE4; padding:5px 0 5px 27px; position:relative; line-height:1.45; }
+  .legend b { color:#fff; }
+  .ln { position:absolute; left:0; top:7px; width:19px; height:19px; border-radius:50%;
+        border:1.5px solid #8B5CF6; color:#C084FC; font-size:11px; font-weight:700;
+        display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; }
+
+  .phone { margin:0 auto 28px; }
+  .bezel { border:10px solid #23262e; border-radius:42px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+  .screen { background:#0F1115; padding:10px 12px 8px; position:relative;
+            background-image:
+              radial-gradient(closest-side at 88% 3%, rgba(139,92,246,.06), transparent),
+              radial-gradient(closest-side at 10% 97%, rgba(59,130,246,.05), transparent); }
+  .cap { text-align:center; font-size:11px; letter-spacing:.14em; color:#9CA3AF; margin-top:10px; }
+  .cap b { color:#fff; }
+
+  .status { display:flex; justify-content:space-between; padding:4px 14px 8px; color:#9CA3AF; font-size:10px; font-family:'Inter'; }
+
+  .hdr { display:flex; gap:8px; margin-bottom:8px; }
+  .fj { height:36px; border-radius:10px; background:#181B22; border:1px solid #2D323E;
+        padding:0 10px; display:flex; align-items:center; font-weight:700; font-size:13px; letter-spacing:.06em;
+        background-image:linear-gradient(90deg,#3B82F6,#8B5CF6,#F472B6);
+        -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .seg { flex:1; height:36px; border-radius:10px; background:#181B22; border:1px solid #2D323E; display:flex; overflow:hidden; }
+  .seg.view { flex:0 0 auto; }
+  .seg .c { flex:1; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:500;
+            letter-spacing:.04em; color:#9CA3AF; position:relative; }
+  .seg .c.on { background:#212530; color:#fff; font-weight:700; }
+  .seg .c.on::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+                      background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F472B6); }
+  .seg.view .c { flex:0 0 auto; padding:0 10px; }
+
+  .pick { height:52px; border-radius:14px; background:#181B22; border:1px solid #2D323E;
+          display:flex; align-items:center; padding:0 14px; gap:8px; margin-bottom:8px; position:relative; }
+  .pick .t { flex:1; min-width:0; }
+  .pick .name { font-weight:700; font-size:16px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pick .sub { font-family:'Inter'; font-size:11px; color:#9CA3AF; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chev { color:#9CA3AF; font-size:17px; }
+  .banner { height:52px; border-radius:14px; background:#181B22; border:1px solid #2D323E;
+            display:flex; align-items:center; padding:0 14px; gap:10px; margin-bottom:8px; position:relative; }
+  .banner.old { height:34px; border-radius:12px; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#8B5CF6; opacity:.65; flex:0 0 auto; }
+  .banner .x1 { font-weight:700; font-size:12.5px; white-space:nowrap; }
+  .banner .x2 { color:#9CA3AF; font-family:'Inter'; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .btn { width:52px; height:52px; border-radius:14px; background:#181B22; border:1px solid #2D323E;
+         display:flex; align-items:center; justify-content:center; color:#D6DBE4; font-size:19px; flex:0 0 auto; }
+  .kill { position:relative; }
+  .kill::after { content:''; position:absolute; inset:-4px; border:1.5px dashed #FF6B6B; border-radius:17px; }
+  .swap { position:relative; }
+  .swap::after { content:''; position:absolute; inset:-3px; border:1.5px dashed rgba(255,107,107,.55); border-radius:15px; }
+
+  .mark { position:absolute; right:8px; top:-9px; width:20px; height:20px; border-radius:50%;
+          background:#0F1115; border:1.5px solid #8B5CF6; color:#C084FC; font-size:11px; font-weight:700;
+          display:flex; align-items:center; justify-content:center; z-index:6; font-family:'Space Grotesk'; }
+  .mark.red { border-color:#FF6B6B; color:#FF6B6B; }
+
+  .days { display:flex; gap:6px; margin-bottom:10px; }
+  .d { flex:1; border:1px solid #2D323E; border-radius:12px; padding:7px 0 6px; text-align:center; }
+  .d.on { background:#212530; box-shadow:inset 0 0 0 1px rgba(139,92,246,.7); }
+  .d .dd { font-weight:700; font-size:13px; color:#D6DBE4; }
+  .d.on .dd { color:#fff; }
+  .d .cnt { font-size:9.5px; color:#9CA3AF; margin-top:2px; }
+  .d.on .cnt { color:#B5BCC8; }
+
+  .trow { display:flex; gap:10px; margin-bottom:10px; }
+  .pill { width:66px; border-radius:12px; background:#181B22; border:1px solid #2D323E;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 0; }
+  .pill .num { font-size:19px; font-weight:700; }
+  .pill .st { font-size:10.5px; color:#D6DBE4; font-weight:600; margin-top:2px; }
+  .pill .en { font-size:9.5px; color:#9CA3AF; }
+  .win { flex:1; min-height:64px; border-radius:14px; background:rgba(24,27,34,.45); border:1px solid rgba(45,50,62,.6);
+         display:flex; align-items:center; padding:0 16px; color:#9CA3AF; font-family:'Inter'; font-size:12.5px; }
+  .card { flex:1; min-height:72px; border-radius:14px; background:#181B22; border:1px solid #2D323E;
+          position:relative; padding:10px 12px 10px 15px; overflow:hidden; }
+  .card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:#3B82F6; }
+  .card .row1 { display:flex; align-items:flex-start; gap:8px; }
+  .card .ttl { font-weight:700; font-size:15px; font-family:'Inter'; letter-spacing:-.01em; }
+  .room { margin-left:auto; border-radius:8px; padding:3px 8px; font-size:11.5px; font-weight:700;
+          background:rgba(59,130,246,.14); border:1px solid rgba(59,130,246,.38); white-space:nowrap; }
+  .card .row2 { display:flex; margin-top:8px; align-items:center; gap:6px; }
+  .teach { color:#B5BCC8; font-family:'Inter'; font-size:12.5px; font-weight:500; }
+  .kind { margin-left:auto; font-size:9px; letter-spacing:.08em; color:#B5BCC8; background:#212530;
+          border:1px solid #2D323E; border-radius:6px; padding:2px 6px; }
+
+  .ftr { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #2D323E; padding:8px 2px 6px; margin-top:4px; }
+  .ftr .l { color:#B5BCC8; font-size:10.5px; letter-spacing:.08em; font-weight:600; display:flex; gap:14px; }
+  .ftr .r { color:rgba(156,163,175,.7); font-size:9.5px; letter-spacing:.08em; font-weight:500; }
+
+  .sheetwrap { padding:26px 0 0; background:rgba(15,17,21,.35); }
+  .sheet { background:#181B22; border-radius:20px 20px 0 0; position:relative; }
+  .sheet .grad { height:2px; background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F472B6); }
+  .sheet .ttl { display:flex; align-items:center; padding:14px 18px 10px 18px; border-bottom:1px solid #2D323E; position:relative; }
+  .sheet .ttl b { flex:1; font-size:16px; letter-spacing:.01em; }
+  .sheet .ttl .x { color:#D6DBE4; font-size:15px; }
+  .ghost { margin:10px 16px 4px; border:1.5px dashed rgba(255,107,107,.5); border-radius:12px; height:40px;
+           display:flex; align-items:center; gap:8px; padding:0 12px; color:#9CA3AF; font-size:12px; font-family:'Inter'; }
+  .ghost s { opacity:.8; }
+  .ghost .gone { color:#FF6B6B; font-size:10px; letter-spacing:.08em; font-weight:700; margin-left:auto; }
+  .opt { display:flex; align-items:center; padding:12px 16px; border-bottom:1px solid #2D323E; position:relative; }
+  .opt b { font-size:14.5px; font-weight:600; font-family:'Inter'; }
+  .opt span { color:#9CA3AF; font-size:11.5px; font-family:'Space Grotesk'; margin-left:auto; white-space:nowrap; }
+  .opt.sel { background:#212530; }
+  .opt.sel::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+                     background:linear-gradient(180deg,#3B82F6,#8B5CF6,#F472B6); }
+  .opt.sel .ck { color:#8B5CF6; font-weight:700; margin-left:10px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Расписание — правки главного экрана</h1>
+  <div class="sub">Макет двух изменений. Сравните «до» и «после», вердикт — и портирую в приложение.</div>
+
+  <div class="legend">
+    <div><span class="ln">1</span>Кнопки <b>ПОИСК</b>, <b>ФИЛЬТРЫ И МАРШРУТЫ</b>, <b>ОБНОВИТЬ</b> — скрываются с главного экрана (обновление остаётся в «Настройках»).</div>
+    <div><span class="ln">2</span>Строка выбора класса/учителя/кабинета — <b>вторая</b>, сразу под шапкой. Ширина и высота прежние.</div>
+    <div><span class="ln">3</span>Поле «выходной / сейчас идёт» — <b>сразу под выбором</b>, подогнано под его размер (высота 52, радиус 14).</div>
+    <div><span class="ln">4</span>В списках выбора (класс / учитель / кабинет) <b>убрано поле поиска</b> — сразу список.</div>
+  </div>
+
+  <div class="phone">
+    <div class="bezel"><div class="screen">
+      <div class="status"><span>23:11</span><span>Wi-Fi · 34%</span></div>
+      <div class="hdr">
+        <div class="fj">FJ</div>
+        <div class="seg">
+          <div class="c">КЛАСС</div>
+          <div class="c on">УЧИТЕЛЬ</div>
+          <div class="c">КАБ.</div>
+        </div>
+        <div class="seg view">
+          <div class="c on">ДЕНЬ</div>
+          <div class="c">СЕТКА</div>
+        </div>
+      </div>
+
+      <div class="pick"><span class="mark">2</span>
+        <div class="t">
+          <div class="name">Миннегалеев А.Р.</div>
+          <div class="sub">Преподаватель</div>
+        </div>
+        <div class="chev">▾</div>
+      </div>
+
+      <div class="banner"><span class="mark">3</span>
+        <div class="dot"></div>
+        <div><span class="x1">ВЫХОДНОЙ</span><span class="x2">  ·  Расписание на учебную неделю</span></div>
+      </div>
+
+      <div class="days">
+        <div class="d on"><div class="dd">ПН</div><div class="cnt">3 ур.</div></div>
+        <div class="d"><div class="dd">ВТ</div><div class="cnt">3 ур.</div></div>
+        <div class="d"><div class="dd">СР</div><div class="cnt">6 ур.</div></div>
+        <div class="d"><div class="dd">ЧТ</div><div class="cnt">2 ур.</div></div>
+        <div class="d"><div class="dd">ПТ</div><div class="cnt">5 ур.</div></div>
+      </div>
+
+      <div class="trow">
+        <div class="pill"><div class="num">1</div><div class="st">08:30</div><div class="en">09:10</div></div>
+        <div class="win">Свободный урок (окно)</div>
+      </div>
+      <div class="trow">
+        <div class="pill"><div class="num">2</div><div class="st">09:20</div><div class="en">10:00</div></div>
+        <div class="win">Свободный урок (окно)</div>
+      </div>
+      <div class="trow">
+        <div class="pill"><div class="num">4</div><div class="st">11:10</div><div class="en">11:50</div></div>
+        <div class="card">
+          <div class="row1"><div class="ttl">10 т2</div><div class="room">203</div></div>
+          <div class="row2"><div class="teach">Информатика (углубленно)</div></div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div class="l"><span>ЗВОНКИ</span><span>ТЕМА</span><span>НАСТРОЙКИ</span></div>
+        <div class="r">FREEJAM</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>ПОСЛЕ</b> — главный экран</div>
+  </div>
+
+  <div class="phone">
+    <div class="bezel"><div class="screen">
+      <div class="status"><span>23:11</span><span>Wi-Fi · 34%</span></div>
+      <div class="hdr">
+        <div class="fj">FJ</div>
+        <div class="seg">
+          <div class="c">КЛАСС</div>
+          <div class="c on">УЧИТЕЛЬ</div>
+          <div class="c">КАБ.</div>
+        </div>
+        <div class="seg view">
+          <div class="c on">ДЕНЬ</div>
+          <div class="c">СЕТКА</div>
+        </div>
+      </div>
+
+      <div class="banner old swap"><span class="mark red">3</span>
+        <div class="dot"></div>
+        <div><span class="x1">ВЫХОДНОЙ</span><span class="x2">  ·  Расписание на учебную неделю</span></div>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <div class="pick" style="margin-bottom:0; flex:1;"><span class="mark red">2</span>
+          <div class="t">
+            <div class="name">Миннегалеев А.Р.</div>
+            <div class="sub">Преподаватель</div>
+          </div>
+          <div class="chev">▾</div>
+        </div>
+        <div class="btn kill"><span class="mark red">1</span>⌕</div>
+        <div class="btn kill">☰</div>
+        <div class="btn kill">⟳</div>
+      </div>
+
+      <div class="days">
+        <div class="d on"><div class="dd">ПН</div><div class="cnt">3 ур.</div></div>
+        <div class="d"><div class="dd">ВТ</div><div class="cnt">3 ур.</div></div>
+        <div class="d"><div class="dd">СР</div><div class="cnt">6 ур.</div></div>
+        <div class="d"><div class="dd">ЧТ</div><div class="cnt">2 ур.</div></div>
+        <div class="d"><div class="dd">ПТ</div><div class="cnt">5 ур.</div></div>
+      </div>
+
+      <div class="trow">
+        <div class="pill"><div class="num">4</div><div class="st">11:10</div><div class="en">11:50</div></div>
+        <div class="card">
+          <div class="row1"><div class="ttl">10 т2</div><div class="room">203</div></div>
+          <div class="row2"><div class="teach">Информатика (углубленно)</div></div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <div class="l"><span>ЗВОНКИ</span><span>ТЕМА</span><span>НАСТРОЙКИ</span></div>
+        <div class="r">FREEJAM</div>
+      </div>
+    </div></div>
+    <div class="cap"><b>ДО</b> — как сейчас (красным обведено, что меняется)</div>
+  </div>
+
+  <div class="phone">
+    <div class="bezel"><div class="screen sheetwrap">
+      <div class="sheet">
+        <div class="grad"></div>
+        <div class="ttl"><span class="mark">4</span><b>ВЫБОР УЧИТЕЛЯ</b><span class="x">✕</span></div>
+        <div class="ghost">⌕ <s>Поиск по списку…</s><span class="gone">УБРАНО</span></div>
+        <div class="opt"><b>Аглиулкина Е.А.</b><span>25 ур./нед.</span></div>
+        <div class="opt sel"><b>Миннегалеев А.Р.</b><span>21 ур./нед.</span><span class="ck">✓</span></div>
+        <div class="opt"><b>Храповицкий Э.Л.</b><span>19 ур./нед.</span></div>
+        <div class="opt"><b>Яковлева Н.В.</b><span>23 ур./нед.</span></div>
+      </div>
+    </div></div>
+    <div class="cap">Шторка выбора — <b>поле поиска убрано</b> (классы / учителя / кабинеты)</div>
+  </div>
+</div>
+</body>
+</html>

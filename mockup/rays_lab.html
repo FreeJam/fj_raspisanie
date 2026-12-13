@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лучи НАСТРОЙКИ — лаборатория вариантов</title>
+<style>
+  :root {
+    --bg: #0F1115;
+    --surface: #181B22;
+    --line: #2D323E;
+    --ink: #FFFFFF;
+    --muted: #9CA3AF;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --pink: #F472B6;
+    --aurora: #2DE0A8, #6FD3FF, #7C6CFF, #B388FF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    font-family: "Segoe UI", "SF Pro Display", Roboto, sans-serif;
+    color: var(--ink);
+    padding: 24px 16px 60px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 17px; letter-spacing: .04em; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 28px; line-height: 1.5; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 18px 16px 16px;
+    margin-bottom: 26px;
+  }
+  .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+  .card .why { color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-bottom: 18px; }
+
+  /* ── футер-макет (общий) ─────────────────────────────── */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96px;
+    padding: 0 18px;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(420px 90px at 88% -10%, rgba(139,92,246,.08), transparent 70%),
+      var(--bg);
+    border-radius: 12px;
+  }
+  .flank {
+    font-size: 15px; font-weight: 700; letter-spacing: .1em;
+    color: var(--muted);
+  }
+  .fj {
+    font-size: 14px; font-weight: 700; letter-spacing: .09em;
+    background: linear-gradient(100deg, #2DE0A8, #6FD3FF, #7C6CFF, #B388FF, #2DE0A8);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fjflow 9s linear infinite;
+  }
+  @keyframes fjflow { to { background-position: -200% 0; } }
+
+  /* ── V1: консервативный — одно подчёркивание ──────────── */
+  .v1 .btn { position: relative; display: flex; align-items: center; gap: 9px; padding: 14px 6px 12px; cursor: pointer; }
+  .v1 .btn svg { width: 19px; height: 19px; }
+  .v1 .label { font-size: 15.5px; font-weight: 800; letter-spacing: .11em; color: var(--ink); }
+  .v1 .btn::after {
+    content: ""; position: absolute; left: 2px; right: 2px; bottom: 2px; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+    border-radius: 2px;
+  }
+
+  /* ── V2: сильный — короткие лучи, обнимающие слово ────── */
+  .v2 .btn { position: relative; display: flex; align-items: center; gap: 9px; padding: 15px 4px; cursor: pointer; }
+  .v2 .btn svg { width: 19px; height: 19px; }
+  .v2 .label { font-size: 15.5px; font-weight: 800; letter-spacing: .11em; color: var(--ink); }
+  .v2 .ray {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 74%; height: 5px; overflow: hidden; pointer-events: none;
+  }
+  .v2 .ray.top { top: 1px; }
+  .v2 .ray.bottom { bottom: 1px; }
+  .v2 .ray::before {
+    content: ""; position: absolute; inset: 0;
+    clip-path: polygon(0% 50%, 7% 12%, 93% 12%, 100% 50%, 93% 88%, 7% 88%);
+    opacity: .8;
+  }
+  .v2 .ray.top::before { background: linear-gradient(90deg, transparent, var(--blue) 30%, var(--purple) 70%, transparent); }
+  .v2 .ray.bottom::before { background: linear-gradient(90deg, transparent, var(--purple) 30%, var(--pink) 70%, transparent); }
+  /* перекат блеска: одна петля 5s — низ → верх, без мёртвых зон */
+  .v2 .ray::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+    clip-path: polygon(0% 50%, 7% 12%, 93% 12%, 100% 50%, 93% 88%, 7% 88%);
+    opacity: 0;
+  }
+  .v2 .ray.top::after { background: linear-gradient(90deg, transparent, #9EDEFF, transparent); animation: sweepTop 5s linear infinite; }
+  .v2 .ray.bottom::after { background: linear-gradient(90deg, transparent, #FFB3D9, transparent); animation: sweepBottom 5s linear infinite; }
+  @keyframes sweepBottom { 0% { left: -40%; opacity: 0; } 8% { opacity: .95; } 42% { opacity: .95; } 50% { left: 100%; opacity: 0; } 100% { left: 100%; opacity: 0; } }
+  @keyframes sweepTop    { 0%, 46% { left: -40%; opacity: 0; } 54% { opacity: .95; } 88% { opacity: .95; } 100% { left: 100%; opacity: 0; } }
+
+  /* ── V3: дивергентный — HUD-скобки света ──────────────── */
+  .v3 .btn { position: relative; display: flex; align-items: center; gap: 9px; padding: 16px 14px; cursor: pointer; }
+  .v3 .btn svg { width: 19px; height: 19px; }
+  .v3 .label { font-size: 15.5px; font-weight: 800; letter-spacing: .11em; color: var(--ink); }
+  .v3 .btn::before, .v3 .btn::after {
+    content: ""; position: absolute; width: 12px; height: 40%; pointer-events: none;
+  }
+  .v3 .btn::before { left: -2px; top: 30%;
+    border-left: 2px solid; border-top: 2px solid; border-color: var(--purple);
+    border-top-left-radius: 6px; opacity: .75; }
+  .v3 .btn::after { right: -2px; bottom: 30%;
+    border-right: 2px solid; border-bottom: 2px solid; border-color: var(--pink);
+    border-bottom-right-radius: 6px; opacity: .75; }
+  .v3 .underline {
+    position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; overflow: hidden;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+  }
+  .v3 .underline::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 34%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+    animation: v3sweep 3.2s linear infinite;
+  }
+  @keyframes v3sweep { from { left: -34%; } to { left: 100%; } }
+  .verdict { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+    color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+  .verdict b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <h1>Лучи «НАСТРОЙКИ» — что не так и три пути</h1>
+  <div class="sub">Диагноз: старые лучи рваные (двойное затухание съедает края), несимметричные, висят далеко от слова, а сам центр футера бледнее соседей. Ниже — три варианта лечения.</div>
+
+  <div class="card v1">
+    <h2>Вариант 1 — консервативный</h2>
+    <div class="why">Одно градиентное подчёркивание — та же неоновая нить, что у кнопок ПОИСК/ФИЛЬТРЫ/ОБНОВИТЬ. Максимум связи с системой, ноль «случайных полосок». Слово поднято до 13sp+bold — иерархия восстановлена.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+    <div class="verdict"><b>Плюсы:</b> цельно, системно, тихо. <b>Минусы:</b> меньше «вау», луч-фича пропадает.</div>
+  </div>
+
+  <div class="card v2">
+    <h2>Вариант 2 — сильный (рекомендую)</h2>
+    <div class="why">Лучи остаются, но лечатся все четыре болячки: короткие (74% ширины слова — обнимают его), толстые и яркие (читаются как блик), симметричные по форме, вплотную к тексту. Блекс катается одной непрерывной петлёй: нижний луч → верхний, без мёртвых зон.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="ray top"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+        <div class="ray bottom"></div>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+    <div class="verdict"><b>Плюсы:</b> фича жива, теперь читается как приём; анимация без провалов. <b>Минусы:</b> чуть декоративнее V1.</div>
+  </div>
+
+  <div class="card v3">
+    <h2>Вариант 3 — дивергентный</h2>
+    <div class="why">Вместо длинных лучей — HUD-скобки света по углам слова (как прицел интерфейса) + короткая нить-подчёркивание с бегущим бликом. Слово становится «объектом в рамке прицела» — необычно, но тихо.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="underline"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+    <div class="verdict"><b>Плюсы:</b> самый запоминающийся, «интерфейсный» характер. <b>Минусы:</b> дальше всего от исходной идеи лучей.</div>
+  </div>
+
+  <div class="sub" style="margin-top: 6px">Во всех вариантах: слово НАСТРОЙКИ — 13sp+bold (не меньше «ЗВОНКИ»), ЗВОНКИ приглушён до второстепенного, FREEJAM сохраняет своё сияние.</div>
+</body>
+</html>

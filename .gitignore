@@ -1,0 +1,25 @@
+# Gradle / Android сборка
+.gradle/
+build/
+app/build/
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Локальные конфиги машины
+local.properties
+
+# Артефакты сборки (релизные APK кладём в Releases, не в git)
+*.apk
+*.aab
+
+# Ключи подписи (их в проекте нет, на всякий случай)
+*.jks
+*.keystore
+
+# ОС
+.DS_Store
+Thumbs.db

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Форма лучей — лаборатория</title>
+<style>
+  :root {
+    --bg: #0F1115; --surface: #181B22; --line: #2D323E;
+    --ink: #FFFFFF; --muted: #9CA3AF;
+    --blue: #3B82F6; --purple: #8B5CF6; --pink: #F472B6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", Roboto, sans-serif;
+    padding: 22px 16px 50px; max-width: 480px; margin: 0 auto;
+  }
+  h1 { font-size: 17px; letter-spacing: .04em; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-bottom: 24px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--surface); padding: 16px 14px 14px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+  .card .why { color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-bottom: 14px; }
+
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 92px; padding: 0 18px;
+    border-top: 1px solid var(--line);
+    background: radial-gradient(420px 90px at 88% -10%, rgba(139,92,246,.08), transparent 70%), var(--bg);
+    border-radius: 12px;
+  }
+  .flank { font-size: 15px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+  .fj {
+    font-size: 14px; font-weight: 700; letter-spacing: .09em;
+    background: linear-gradient(100deg, #2DE0A8, #6FD3FF, #7C6CFF, #B388FF, #2DE0A8);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fjflow 9s linear infinite;
+  }
+  @keyframes fjflow { to { background-position: -200% 0; } }
+
+  .btn { position: relative; display: flex; align-items: center; gap: 9px; padding: 15px 4px; cursor: pointer; }
+  .btn svg { width: 19px; height: 19px; }
+  .label { font-size: 15.5px; font-weight: 800; letter-spacing: .11em; color: var(--ink); }
+
+  .ray { position: absolute; left: 50%; transform: translateX(-50%); width: 74%; overflow: hidden; pointer-events: none; }
+  .ray.top { top: 0; } .ray.bottom { bottom: 0; }
+  .glint { position: absolute; top: 0; bottom: 0; width: 38%; opacity: 0; }
+  .ray.top .glint { background: linear-gradient(90deg, transparent, #9EDEFF, transparent); animation: sweepTop 5s linear infinite; }
+  .ray.bottom .glint { background: linear-gradient(90deg, transparent, #FFB3D9, transparent); animation: sweepBottom 5s linear infinite; }
+  @keyframes sweepBottom { 0% { left: -38%; opacity: 0; } 8% { opacity: .9; } 42% { opacity: .9; } 50% { left: 100%; opacity: 0; } 100% { left: 100%; opacity: 0; } }
+  @keyframes sweepTop    { 0%, 46% { left: -38%; opacity: 0; } 54% { opacity: .9; } 88% { opacity: .9; } 100% { left: 100%; opacity: 0; } }
+
+  /* ── A: гладкая линза (глаз света, скруглённые концы) ── */
+  .lens .ray { height: 5px; }
+  .lens .ray::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .85;
+  }
+  .lens .ray.top::before { background: linear-gradient(90deg, transparent, var(--blue) 28%, var(--purple) 72%, transparent); }
+  .lens .ray.bottom::before { background: linear-gradient(90deg, transparent, var(--purple) 28%, var(--pink) 72%, transparent); }
+  .lens .glint { border-radius: 50%; }
+
+  /* ── B: тонкая нить (равномерная, мягкие концы) ── */
+  .thin .ray { height: 2.5px; }
+  .thin .ray::before {
+    content: ""; position: absolute; inset: 0; border-radius: 3px; opacity: .9;
+  }
+  .thin .ray.top::before { background: linear-gradient(90deg, transparent, var(--blue) 22%, var(--purple) 78%, transparent); }
+  .thin .ray.bottom::before { background: linear-gradient(90deg, transparent, var(--purple) 22%, var(--pink) 78%, transparent); }
+  .thin .glint { border-radius: 3px; }
+
+  /* ── C: комета (яркая голова + хвост) ── */
+  .comet .ray { height: 3.5px; }
+  .comet .ray::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: .9;
+  }
+  .comet .ray.top::before { background: linear-gradient(90deg, transparent 4%, var(--blue) 26%, var(--blue) 34%, transparent 82%); }
+  .comet .ray.bottom::before { background: linear-gradient(90deg, transparent 4%, var(--pink) 26%, var(--pink) 34%, transparent 82%); }
+  .comet .glint { border-radius: 50%; width: 26%; }
+
+  /* ── D: двойной штрих (нить + эхо) ── */
+  .double .ray { height: 9px; }
+  .double .ray::before, .double .ray::after {
+    content: ""; position: absolute; left: 0; right: 0; border-radius: 4px; opacity: .85;
+  }
+  .double .ray.top::before    { top: 0; height: 2.5px; background: linear-gradient(90deg, transparent, var(--blue) 25%, var(--purple) 75%, transparent); }
+  .double .ray.top::after     { top: 5.5px; height: 1.5px; opacity: .4; background: linear-gradient(90deg, transparent 12%, var(--purple) 45%, transparent 88%); }
+  .double .ray.bottom::before { bottom: 0; height: 2.5px; background: linear-gradient(90deg, transparent, var(--purple) 25%, var(--pink) 75%, transparent); }
+  .double .ray.bottom::after  { bottom: 5.5px; height: 1.5px; opacity: .4; background: linear-gradient(90deg, transparent 12%, var(--pink) 45%, transparent 88%); }
+  .double .glint { border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>Форма лучей — та же позиция, четыре силуэта</h1>
+  <div class="sub">Позиция зафиксирована (короткие, обнимают слово, блеск ходит петлёй низ → верх). Меняется только силуэт самого луча. Все живые — смотри анимацию.</div>
+
+  <div class="card lens">
+    <h2>A — гладкая линза</h2>
+    <div class="why">Световой «глаз»: концы скруглены, толщина плавно нарастает к центру и спадает. Никаких углов — чистый органический блик.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="ray top"><div class="glint"></div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+        <div class="ray bottom"><div class="glint"></div></div>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+  </div>
+
+  <div class="card thin">
+    <h2>B — тонкая нить</h2>
+    <div class="why">Ровная мононить одинаковой толщины, концы мягко растворяются в градиенте. Максимальная аккуратность, ноль «фигурности».</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="ray top"><div class="glint"></div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+        <div class="ray bottom"><div class="glint"></div></div>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+  </div>
+
+  <div class="card comet">
+    <h2>C — комета</h2>
+    <div class="why">У луча есть направленность: яркая «голова» с левого края и длинный затухающий хвост вправо — свет, летящий в сторону движения блика.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="ray top"><div class="glint"></div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+        <div class="ray bottom"><div class="glint"></div></div>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+  </div>
+
+  <div class="card double">
+    <h2>D — нить + эхо</h2>
+    <div class="why">Главная нить и под ней тонкое «эхо» — свет как будто отражается. Двухслойный штрих без единого угла.</div>
+    <div class="footer">
+      <span class="flank">ЗВОНКИ</span>
+      <div class="btn">
+        <div class="ray top"><div class="glint"></div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B5BCC8" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        <span class="label">НАСТРОЙКИ</span>
+        <div class="ray bottom"><div class="glint"></div></div>
+      </div>
+      <span class="fj">FREEJAM</span>
+    </div>
+  </div>
+</body>
+</html>
